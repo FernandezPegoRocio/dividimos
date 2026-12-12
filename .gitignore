@@ -1,0 +1,10 @@
+.env
+node_modules/
+.DS_Thumbs
+*.log
+dist/
+build/
+.idea/
+.vscode/
+__pycache__/
+*.pyc

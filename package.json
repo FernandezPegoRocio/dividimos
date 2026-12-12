@@ -1,0 +1,14 @@
+{
+    "name": "dividimos",
+    "version": "1.1.0",
+    "description": "App para dividir gastos entre amigos: regalo, partes iguales y la cuenta del bar con foto del ticket.",
+    "license": "GPL-3.0-only",
+    "private": true,
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node --env-file-if-exists=.env src/backend/servidor.js",
+        "test": "node --test testing/"
+    }
+}
