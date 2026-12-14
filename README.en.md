@@ -74,6 +74,7 @@ On the free plan, Render turns the server off when nobody uses it. The first rea
 - The server saves nothing: no photos, no names, no amounts.
 - The app does not move money. It only writes the messages with the alias; each person pays from their own bank or wallet.
 - Each bill is saved only on the phone of the person who made it.
+- The page has the Merry Shipmas visit counter. It only counts visits with a random number: it does not send names, amounts or photos.
 
 ## What is in this folder
 

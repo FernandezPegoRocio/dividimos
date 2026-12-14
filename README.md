@@ -72,6 +72,7 @@ En el plan gratis, Render apaga el servidor si nadie lo usa. La primera lectura 
 - El servidor no guarda nada: ni fotos, ni nombres, ni montos.
 - La app no mueve plata. Solo arma los mensajes con el alias; cada uno transfiere desde su banco o billetera.
 - Los datos de cada cuenta quedan solo en el celular de quien la armó.
+- La página tiene el contador de visitas de Merry Shipmas. Solo cuenta visitas con un número al azar: no manda nombres, montos ni fotos.
 
 ## Qué hay en esta carpeta
 
