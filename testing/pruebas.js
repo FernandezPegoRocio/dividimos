@@ -13,6 +13,12 @@ function probarNumeros()
     comprobar('convertirNumero entiende el signo $', convertirNumero('$ 4.500'), 4500);
     comprobar('convertirNumero devuelve 0 si no es número', convertirNumero('hola'), 0);
     comprobar('formatearPesos usa puntos', formatearPesos(120000), '$120.000');
+    comprobar('convertirNumero entiende punto para centavos', convertirNumero('97000.37'), 97000.37);
+    comprobar('convertirNumero entiende coma para centavos', convertirNumero('97.000,37'), 97000.37);
+    comprobar('formatearPesos muestra los centavos', formatearPesos(97000.37), '$97.000,37');
+    let conCentavos = calcularParejo({ total: 97000.37, cantidad: 4, nombres: [], porcentajePropina: 0 });
+    comprobar('Parejo con centavos: cada uno', conCentavos.cuota, 24251);
+    comprobar('Parejo con centavos: lo que sobra', conCentavos.sobrante, 3.63);
     comprobar('leerNombres limpia numeración y renglones vacíos', leerNombres('1. Ana\n\n- Flor\n  Nati  '), ['Ana', 'Flor', 'Nati']);
 }
 

@@ -5,9 +5,9 @@ class ParejoVista extends HTMLElement
         super();
         this._titulo = crearElemento('h2', null, 'Partes iguales');
         this._nombreCuenta = crearCampo('¿Qué fue?', 'texto', 'Asado del sábado');
-        this._total = crearCampo('¿Cuánto salió todo?', 'numero', '96.000');
+        this._total = crearCampo('¿Cuánto salió todo?', 'numero', '97000.37');
         this._cantidad = crearCampo('¿Cuántos son?', 'numero', '6');
-        this._nombres = crearCampo('Nombres (opcional, uno por renglón)', 'textarea', 'Si los ponés, se cuentan los nombres');
+        this._nombres = crearCampo('Nombres (opcional, uno por renglón)', 'textarea', 'Juli\nTomi\nSofi');
         this._propina = crearCampo('Propina para el mozo (%)', 'numero', '0');
         this._quienJunta = crearCamposQuienJunta();
         this._botonera = crearBotonera('Volver', 'Calcular');

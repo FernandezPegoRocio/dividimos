@@ -164,11 +164,24 @@ class ResultadoVista extends HTMLElement
         let notas = [];
         if (cuenta.cuota > 0)
         {
-            notas.push('Pone cada uno ' + formatearPesos(cuenta.cuota) + '.');
+            let totalDeLaCuenta = cuenta.total - cuenta.sobrante;
+            notas.push('Son ' + formatearPesos(totalDeLaCuenta) + ' entre ' + cuenta.personas.length + ': pone cada uno ' + formatearPesos(cuenta.cuota) + '.');
         }
         if (cuenta.sobrante > 0)
         {
-            notas.push('Sobran ' + formatearPesos(cuenta.sobrante) + ' por el redondeo: para la tarjeta o el moño.');
+            let sobra = 'Sobran ';
+            if (cuenta.sobrante === 1)
+            {
+                sobra = 'Sobra ';
+            }
+            if (cuenta.modo === 'regalo')
+            {
+                notas.push(sobra + formatearPesos(cuenta.sobrante) + ' porque redondeamos para arriba. Sirven para la tarjeta o el moño del regalo.');
+            }
+            else
+            {
+                notas.push(sobra + formatearPesos(cuenta.sobrante) + ' porque redondeamos para arriba, así nadie paga con centavos. Le quedan a quien junta la plata.');
+            }
         }
         if (cuenta.nota !== '')
         {

@@ -17,12 +17,26 @@ function escribirNumero(valor)
 
 function formatearPesos(valor)
 {
-    return '$' + Math.round(valor).toLocaleString('es-AR');
+    let centavos = Math.round(Number(valor) * 100);
+    let pesos = centavos / 100;
+    if (centavos % 100 === 0)
+    {
+        return '$' + pesos.toLocaleString('es-AR');
+    }
+    return '$' + pesos.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function convertirNumero(texto)
 {
-    let limpio = String(texto).trim().replace(/\$/g, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
+    let limpio = String(texto).trim().replace(/\$/g, '').replace(/\s/g, '');
+    if (limpio.indexOf(',') >= 0)
+    {
+        limpio = limpio.replace(/\./g, '').replace(',', '.');
+    }
+    else if (!/^\d+\.\d{1,2}$/.test(limpio))
+    {
+        limpio = limpio.replace(/\./g, '');
+    }
     let valor = Number(limpio);
     if (limpio === '' || isNaN(valor))
     {
@@ -81,7 +95,7 @@ function calcularParejo(datos)
     {
         nombres.push('Persona ' + (i + 1));
     }
-    let totalConPropina = Math.round(datos.total * (1 + datos.porcentajePropina / 100));
+    let totalConPropina = Math.round(datos.total * (1 + datos.porcentajePropina / 100) * 100) / 100;
     let cuota = Math.ceil(totalConPropina / cantidad);
     let personas = [];
     for (let i = 0; i < cantidad; i++)
@@ -93,7 +107,7 @@ function calcularParejo(datos)
         cuota: cuota,
         total: cuota * cantidad,
         totalConPropina: totalConPropina,
-        sobrante: cuota * cantidad - totalConPropina
+        sobrante: Math.round((cuota * cantidad - totalConPropina) * 100) / 100
     };
 }
 

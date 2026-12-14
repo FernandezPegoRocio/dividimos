@@ -11,7 +11,7 @@ class RegaloVista extends HTMLElement
         this._selectorTipo.appendChild(this._crearOpcion('total', 'Cuánto sale el regalo'));
         this._selectorTipo.appendChild(this._crearOpcion('cuota', 'Cuánto pone cada uno'));
         this._tipoMonto.appendChild(this._selectorTipo);
-        this._monto = crearCampo('Cuánto sale el regalo', 'numero', '120.000');
+        this._monto = crearCampo('Cuánto sale el regalo', 'numero', '120000.50');
         this._nombres = crearCampo('Los que ponen (uno por renglón)', 'textarea', 'Nati\nAna\nFlor');
         this._quienJunta = crearCamposQuienJunta();
         this._quienCompra = crearCampo('¿Quién compra el regalo? (si es otra persona)', 'texto', 'Laura');
@@ -75,12 +75,12 @@ class RegaloVista extends HTMLElement
         if (this._selectorTipo.value === 'cuota')
         {
             this._monto.titulo.innerText = 'Cuánto pone cada uno';
-            this._monto.entrada.placeholder = '5.000';
+            this._monto.entrada.placeholder = '5000.50';
         }
         else
         {
             this._monto.titulo.innerText = 'Cuánto sale el regalo';
-            this._monto.entrada.placeholder = '120.000';
+            this._monto.entrada.placeholder = '120000.50';
         }
     }
 

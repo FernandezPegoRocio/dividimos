@@ -393,7 +393,7 @@ class CuentaModelo extends EventTarget
         let nota = '';
         if (datos.porcentajePropina > 0)
         {
-            nota = 'Incluye ' + datos.porcentajePropina + '% de propina: ' + formatearPesos(calculo.totalConPropina) + ' en total.';
+            nota = 'La cuenta era ' + formatearPesos(datos.total) + ' y se sumó ' + datos.porcentajePropina + '% de propina.';
         }
         this._abrirCuenta({
             modo: 'parejo',
